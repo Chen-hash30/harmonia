@@ -1,0 +1,97 @@
+{
+  "name": "harmonia-ai-music-studio",
+  "productName": "Harmonia",
+  "version": "1.0.7",
+  "description": "Harmonia AI Music Studio",
+  "main": "main.js",
+  "author": {
+    "name": "橙子陈 (Chen-hash30)",
+    "url": "https://github.com/Chen-hash30"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Chen-hash30/harmonia#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chen-hash30/harmonia.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Chen-hash30/harmonia/issues"
+  },
+  "keywords": [
+    "music",
+    "ai",
+    "composition",
+    "electron",
+    "midi",
+    "piano-roll",
+    "jianpu",
+    "daw",
+    "music-generation"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/test.js",
+    "dist": "electron-builder --win nsis --x64",
+    "dist:dir": "electron-builder --win dir --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.harmonia.aimusicstudio",
+    "productName": "Harmonia",
+    "copyright": "Copyright (c) 2026 橙子陈 (Chen-hash30)",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Harmonia-Setup-${version}.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Harmonia AI 音乐工作室",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "language": "2052",
+      "deleteAppDataOnUninstall": false
+    },
+    "fileAssociations": [
+      {
+        "ext": "hmproj",
+        "name": "Harmonia Project",
+        "description": "Harmonia 音乐工程",
+        "icon": "build/icon.ico"
+      }
+    ]
+  }
+}

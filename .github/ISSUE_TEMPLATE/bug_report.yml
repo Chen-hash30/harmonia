@@ -1,0 +1,54 @@
+name: Bug 报告 / Bug report
+description: 报告一个问题 / Report a problem
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有相同的 Issue。截图和日志里如果有 API Key，请先打码。
+        Thanks for reporting! Please search existing issues first, and blur out any API key in screenshots or logs.
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述 / What happened
+      description: 发生了什么？你期望的结果是什么？ / What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Harmonia 版本 / Version
+      description: 日志第一行里的 build=… / The build=… in the first log line
+      placeholder: 1.0.7-20261126
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统 / OS
+      placeholder: Windows 11 24H2
+  - type: input
+    id: ai
+    attributes:
+      label: AI 服务商与模型（如相关）/ AI provider and model (if relevant)
+      placeholder: DeepSeek / deepseek-flash
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志 / Log
+      description: '%APPDATA%\Harmonia\harmonia.log 的最后几十行 / The last few dozen lines of %APPDATA%\Harmonia\harmonia.log'
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或其他信息 / Screenshots or anything else
